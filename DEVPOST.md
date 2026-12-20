@@ -3,7 +3,7 @@
 **Project title:** Countersign: client sign-off and acceptance packs for agencies
 
 **Links**
-- Demo video: https://youtu.be/eNliEpR1gsw
+- Demo video: https://youtu.be/gP6AOKOWO48
 - Website and live demo: https://usecountersign.vercel.app
 - Source code (MIT): https://github.com/blockchaincali/countersign
 - Install and test guide: https://github.com/blockchaincali/countersign/blob/main/TESTING.md

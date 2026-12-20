@@ -15,7 +15,7 @@ Everything to paste into the Atlassian Marketplace listing for a free Forge app.
 - **Documentation:** https://github.com/blockchaincali/countersign/blob/main/TESTING.md
 - **Source code:** https://github.com/blockchaincali/countersign
 - **Website:** https://usecountersign.vercel.app
-- **Demo video:** https://youtu.be/eNliEpR1gsw
+- **Demo video:** https://youtu.be/gP6AOKOWO48
 
 ## Summary (≤ 250 chars)
 
