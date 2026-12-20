@@ -10,10 +10,12 @@ Everything to paste into the Atlassian Marketplace listing for a free Forge app.
 - **Category:** Project management; Time tracking & billing (closest available)
 - **Compatible products:** Jira (required), Jira Service Management (required for client sign-off)
 - **Support:** https://github.com/blockchaincali/countersign/issues · caleb@shopswiftpay.com
-- **Privacy policy:** https://blockchaincali.github.io/countersign/privacy.html
-- **Terms (EULA):** https://blockchaincali.github.io/countersign/terms.html
+- **Privacy policy:** https://usecountersign.vercel.app/privacy.html
+- **Terms (EULA):** https://usecountersign.vercel.app/terms.html
 - **Documentation:** https://github.com/blockchaincali/countersign/blob/main/TESTING.md
 - **Source code:** https://github.com/blockchaincali/countersign
+- **Website:** https://usecountersign.vercel.app
+- **Demo video:** https://youtu.be/eNliEpR1gsw
 
 ## Summary (≤ 250 chars)
 

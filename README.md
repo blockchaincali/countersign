@@ -6,6 +6,8 @@ Countersign is an Atlassian Forge app for agencies, studios, consultancies and f
 
 Built for **Atlassian Codegeist 2026** · Category: **Apps for Business Teams**.
 
+**▶ Demo video:** https://youtu.be/eNliEpR1gsw · **Live site:** https://usecountersign.vercel.app · **Install & test:** [TESTING.md](TESTING.md)
+
 ![The client's acceptance pack in the customer portal](site/assets/client-portal.png)
 
 ## Why
