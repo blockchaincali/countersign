@@ -5,88 +5,277 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Countersign · Your client signs off on the work, not the hours</title>
 <meta name="description" content="Countersign turns finished Jira work into client acceptance packs, with proof behind every line. Clients accept, dispute and countersign in the Jira Service Management portal." />
+<meta property="og:title" content="Countersign · Your client signs off on the work, not the hours" />
+<meta property="og:description" content="Client acceptance packs from finished Jira work, with proof behind every line. Built on Atlassian Forge." />
+<meta property="og:image" content="assets/clips/sealed.jpg" />
+<meta name="theme-color" content="#0f5c4a" />
 <link rel="icon" href="assets/icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet" />
 <style>
-  :root { --ink:#17202f; --ink2:#4a5568; --ink3:#7a8496; --paper:#fbfaf7; --card:#fff; --line:#e5e2d9; --seal:#0f5c4a; --seal2:#12795f; --soft:rgba(15,92,74,.09); --red:#b4361d;
-    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Arial,sans-serif; }
-  * { box-sizing:border-box } body { margin:0; font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6; -webkit-font-smoothing:antialiased }
-  a { color:var(--seal) } .wrap { max-width:1120px; margin:0 auto; padding:0 24px }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 0 }
+  :root { --ink:#17202f; --ink2:#4a5568; --ink3:#7a8496; --paper:#fbfaf7; --paper2:#f4f2ec; --card:#fff; --line:#e5e2d9; --seal:#0f5c4a; --seal2:#12795f; --soft:rgba(15,92,74,.09); --red:#b4361d; --redsoft:#fbece8;
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Arial,sans-serif; --script:'Caveat','Segoe Script','Brush Script MT',cursive; }
+  * { box-sizing:border-box } html { scroll-behavior:smooth; scroll-padding-top:76px }
+  body { margin:0; font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6; -webkit-font-smoothing:antialiased }
+  a { color:var(--seal) } .wrap { max-width:1160px; margin:0 auto; padding:0 24px }
+  button { font:inherit; cursor:pointer }
+
+  /* nav */
+  header { position:sticky; top:0; z-index:50; background:rgba(251,250,247,.82); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid transparent; transition:border-color .2s }
+  header.scrolled { border-bottom-color:var(--line) }
+  nav { display:flex; justify-content:space-between; align-items:center; height:66px }
   .logo { display:flex; gap:10px; align-items:center; font-family:var(--serif); font-weight:600; font-size:21px; color:var(--ink); text-decoration:none }
   .logo i { width:32px; height:32px; border-radius:9px; background:var(--seal); display:grid; place-items:center }
-  nav .links a { margin-left:22px; color:var(--ink2); text-decoration:none; font-weight:550; font-size:14.5px }
-  .hero { padding:56px 0 34px; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center }
+  .links { display:flex; align-items:center; gap:26px } .links a { color:var(--ink2); text-decoration:none; font-weight:550; font-size:14.5px } .links a:hover { color:var(--ink) }
+  .links a.btn { color:#fff; padding:8px 14px; font-size:14px }
+  .burger { display:none; width:42px; height:42px; border-radius:11px; border:1px solid var(--line); background:var(--card); place-items:center }
+  .burger span { display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; position:relative; transition:background .2s }
+  .burger span::before, .burger span::after { content:''; position:absolute; left:0; width:18px; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s }
+  .burger span::before { top:-6px } .burger span::after { top:6px }
+  .burger[aria-expanded="true"] span { background:transparent } .burger[aria-expanded="true"] span::before { transform:translateY(6px) rotate(45deg) } .burger[aria-expanded="true"] span::after { transform:translateY(-6px) rotate(-45deg) }
+  .drawer { display:none }
+
+  /* buttons */
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:12px; font-weight:650; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:var(--card); transition:transform .15s, box-shadow .2s, background .2s }
+  .btn:hover { transform:translateY(-1px) } .btn.p { background:var(--seal); border-color:var(--seal); color:#fff; box-shadow:0 12px 30px -14px var(--seal) } .btn.p:hover { background:var(--seal2) }
+
+  /* hero */
+  .hero { padding:34px 0 40px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start }
   .eyebrow { display:inline-flex; gap:8px; align-items:center; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--seal); background:var(--soft); padding:5px 12px; border-radius:99px }
-  h1 { font-family:var(--serif); font-size:clamp(38px,5vw,60px); line-height:1.04; letter-spacing:-.02em; margin:18px 0 18px; font-weight:600 }
-  h1 em { font-style:normal; color:var(--seal); position:relative }
-  .lede { font-size:19px; color:var(--ink2); max-width:540px }
-  .typed { font-family:var(--serif); font-size:20px; color:var(--ink); min-height:30px; margin-top:18px }
+  h1 { font-family:var(--serif); font-size:clamp(38px,5vw,60px); line-height:1.04; letter-spacing:-.02em; margin:16px 0 16px; font-weight:600 }
+  h1 em { font-style:normal; color:var(--seal) }
+  .lede { font-size:18.5px; color:var(--ink2); max-width:540px; margin:0 }
+  .typed { font-family:var(--serif); font-size:20px; color:var(--ink); min-height:30px; margin-top:16px }
   .caret { display:inline-block; width:2px; height:1em; background:var(--seal); margin-left:3px; vertical-align:-3px; animation:b 1s steps(2) infinite } @keyframes b { 50% { opacity:0 } }
-  .cta { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:12px; font-weight:650; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:var(--card) }
-  .btn.p { background:var(--seal); border-color:var(--seal); color:#fff; box-shadow:0 12px 30px -14px var(--seal) } .btn.p:hover { background:var(--seal2) }
-  .shot { border-radius:18px; border:1px solid var(--line); background:var(--card); box-shadow:0 40px 80px -48px rgba(23,32,47,.45); overflow:hidden; transform:rotate(.6deg) }
-  .shot img { display:block; width:100% }
-  .badges { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px } .badges span { font-size:12.5px; color:var(--ink2); border:1px solid var(--line); padding:4px 10px; border-radius:99px; background:var(--card) }
-  section { padding:64px 0 } h2 { font-family:var(--serif); font-size:36px; letter-spacing:-.01em; margin:0 0 10px; font-weight:600 } .sub { color:var(--ink2); font-size:17px; max-width:640px; margin:0 0 34px }
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
-  .step { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px } .step b { font-family:var(--serif); font-size:15px; color:var(--seal) } .step h3 { margin:8px 0 6px; font-size:19px }
-  .step p { margin:0; color:var(--ink2) }
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center }
-  .split .shot { transform:none }
-  ul.ticks { list-style:none; padding:0; margin:0; display:grid; gap:12px } ul.ticks li { padding-left:30px; position:relative; color:var(--ink2) } ul.ticks li::before { content:'✓'; position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--soft); color:var(--seal); display:grid; place-items:center; font-size:12px; font-weight:800 }
+  .cta { display:flex; gap:12px; margin-top:24px; flex-wrap:wrap }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px } .badges span { font-size:12.5px; color:var(--ink2); border:1px solid var(--line); padding:4px 10px; border-radius:99px; background:var(--card) }
+
+  /* live demo */
+  .demo { border-radius:20px; border:1px solid var(--line); background:var(--card); box-shadow:0 40px 80px -48px rgba(23,32,47,.5); overflow:hidden; position:relative }
+  .chrome { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:#fcfbf8; font-size:12.5px; color:var(--ink3) }
+  .chrome .dots { display:flex; gap:5px } .chrome .dots b { width:9px; height:9px; border-radius:50%; background:#e2ded3 }
+  .chrome .url { flex:1; background:var(--paper2); border-radius:7px; padding:3px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .live { display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--seal); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase } .live::before { content:''; width:7px; height:7px; border-radius:50%; background:#22a06b; box-shadow:0 0 0 0 rgba(34,160,107,.5); animation:pulse 1.8s infinite }
+  @keyframes pulse { 70% { box-shadow:0 0 0 7px rgba(34,160,107,0) } 100% { box-shadow:0 0 0 0 rgba(34,160,107,0) } }
+  .dbody { padding:16px; max-height:600px; overflow:auto; scroll-behavior:smooth }
+  .phead { display:flex; align-items:center; gap:12px; margin-bottom:12px }
+  .phead .mark { width:30px; height:30px; border-radius:8px; background:var(--seal); display:grid; place-items:center; flex:none }
+  .phead h3 { margin:0; font-family:var(--serif); font-size:17px; line-height:1.2 } .phead p { margin:0; font-size:12px; color:var(--ink3) }
+  .phead .tot { margin-left:auto; text-align:right } .phead .tot small { display:block; font-size:10.5px; color:var(--ink3) } .phead .tot b { font-family:var(--serif); font-size:18px }
+  .ring { width:44px; height:44px; flex:none; position:relative } .ring svg { transform:rotate(-90deg) } .ring span { position:absolute; inset:0; display:grid; place-items:center; font-size:11px; font-weight:700 }
+  .ring circle { fill:none; stroke-width:4 } .ring .bg { stroke:#ece9e1 } .ring .fg { stroke:var(--seal); stroke-linecap:round; transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1) }
+  .note { font-size:12.5px; color:var(--ink2); background:var(--paper2); border-radius:10px; padding:8px 11px; margin-bottom:10px }
+  .line { border:1px solid var(--line); border-radius:14px; padding:12px 13px; margin-bottom:9px; position:relative; transition:border-color .25s, box-shadow .25s, background .25s }
+  .line.acc { border-color:#bcd8cf; box-shadow:inset 3px 0 0 var(--seal) } .line.dis { border-color:#ecc3b7; box-shadow:inset 3px 0 0 var(--red) }
+  .ltop { display:flex; gap:10px; align-items:flex-start } .ltop h4 { margin:0; font-size:14px; line-height:1.3 } .ltop .amt { margin-left:auto; font-family:var(--serif); font-weight:600; font-size:15px; white-space:nowrap }
+  .meta { font-size:11.5px; color:var(--ink3); margin-top:2px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  .pill { font-size:11px; font-weight:700; border-radius:99px; padding:1px 8px; display:none } .acc .pill.a { display:inline-block; background:#e3f1ec; color:var(--seal) } .dis .pill.d { display:inline-block; background:var(--redsoft); color:var(--red) }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px }
+  .chip { font-size:11.5px; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--ink2); background:#fff; display:inline-flex; gap:5px; align-items:center; position:relative; cursor:default }
+  .chip:hover { border-color:#bcd8cf; color:var(--ink) }
+  .chip[data-tip]:hover::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 6px); left:0; background:var(--ink); color:#fff; font-size:11px; padding:5px 8px; border-radius:7px; white-space:nowrap; z-index:3 }
+  .acts { display:flex; gap:6px; margin-top:9px; justify-content:flex-end }
+  .acts button { font-size:12.5px; padding:5px 11px; border-radius:9px; border:1px solid var(--line); background:#fff; font-weight:600; color:var(--ink) }
+  .acts .ok:hover, .acc .acts .ok { border-color:var(--seal); color:var(--seal); background:#eef6f3 }
+  .acts .no:hover, .dis .acts .no { border-color:var(--red); color:var(--red); background:var(--redsoft) }
+  .hint { position:absolute; right:10px; top:-30px; background:var(--ink); color:#fff; font-size:11.5px; padding:4px 9px; border-radius:8px; white-space:nowrap; animation:bob 1.6s ease-in-out infinite; pointer-events:none }
+  .hint::after { content:''; position:absolute; right:30px; bottom:-5px; border:5px solid transparent; border-bottom:0; border-top-color:var(--ink) }
+  @keyframes bob { 50% { transform:translateY(-3px) } }
+  .why { display:none; margin-top:9px } .why.open { display:block }
+  .why textarea { width:100%; border:1px solid #e3c1b6; border-radius:10px; padding:8px 10px; font:inherit; font-size:12.5px; resize:none; height:54px; background:#fffaf8 }
+  .why .row { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; align-items:center } .why .sug { font-size:11px; border:1px dashed #e3c1b6; color:var(--red); background:#fff; border-radius:99px; padding:2px 8px }
+  .why .save { margin-left:auto; font-size:12px; padding:4px 10px; border-radius:8px; border:0; background:var(--red); color:#fff; font-weight:650 }
+  .quoted { display:none; font-size:12px; background:var(--redsoft); border-radius:9px; padding:6px 10px; margin-top:8px; color:var(--ink) } .dis .quoted.on { display:block }
+  .sign { border:1px solid var(--line); border-radius:14px; padding:13px; background:linear-gradient(120deg,#fff,#f3f7f5); opacity:.55; transition:opacity .3s, box-shadow .3s; position:relative }
+  .sign.ready { opacity:1; box-shadow:0 0 0 3px rgba(15,92,74,.12) }
+  .sign h5 { margin:0 0 4px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2) } .sign p.sum { margin:0 0 8px; font-size:12.5px; color:var(--ink2) }
+  .sign .srow { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+  .sign input[type=text] { border:1px solid var(--line); border-radius:10px; padding:7px 10px; font:inherit; font-size:13px; width:170px }
+  .sig { font-family:var(--script); font-size:30px; color:var(--ink); min-width:150px; line-height:1 } .sig:empty::before { content:'Your signature'; color:#c9c5ba }
+  .sign label { font-size:12px; color:var(--ink2); display:flex; gap:6px; align-items:center; margin:8px 0 }
+  .sign .go { padding:8px 14px; border-radius:10px; border:0; background:var(--seal); color:#fff; font-weight:650; font-size:13px } .sign .go:disabled { background:#9fbcb3; cursor:not-allowed }
+  .sealed { display:none; border:1px solid #bcd8cf; border-radius:14px; padding:14px; background:linear-gradient(120deg,#fff,#eef5f2); position:relative; margin-bottom:10px }
+  .sealed.on { display:block; animation:rise .5s cubic-bezier(.2,.8,.2,1) } @keyframes rise { from { opacity:0; transform:translateY(8px) } }
+  .sealed > h5, .sealed > .who, .sealed > p { padding-right:100px } .sealed h5 { margin:0; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2) } .sealed .who { font-family:var(--script); font-size:34px; line-height:1.1 } .sealed p { margin:0; font-size:12.5px; color:var(--ink2) }
+  .sealed code { display:block; font-size:10.5px; color:var(--ink3); margin-top:6px; word-break:break-all }
+  .stamp { position:absolute; right:14px; top:12px; width:84px; height:84px; border-radius:50%; border:2.5px solid var(--seal); color:var(--seal); display:grid; place-items:center; text-align:center; font-family:var(--serif); font-weight:700; font-size:12px; line-height:1.1; letter-spacing:.06em; transform:rotate(-14deg) scale(1); opacity:.9; outline:1px dashed rgba(15,92,74,.4); outline-offset:-7px }
+  .sealed.on .stamp { animation:stamp .55s .15s cubic-bezier(.2,1.6,.4,1) both } @keyframes stamp { from { transform:rotate(-30deg) scale(2.2); opacity:0 } }
+  .agency { display:none; margin-top:10px; border:1px dashed var(--line); border-radius:14px; padding:12px; font-size:12.5px; color:var(--ink2); background:#fcfbf8 } .agency.on { display:block; animation:rise .5s .25s both }
+  .agency b { color:var(--ink) } .agency .wi { display:flex; gap:8px; align-items:center; margin-top:6px } .agency .wi span { font-family:ui-monospace,monospace; font-size:11px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:1px 6px }
+  .dfoot { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:10px 14px; border-top:1px solid var(--line); background:#fcfbf8; font-size:12px; color:var(--ink3) }
+  .dfoot button { border:1px solid var(--line); background:#fff; border-radius:9px; padding:5px 10px; font-size:12px; font-weight:600; color:var(--ink) } .dfoot button:hover { border-color:var(--seal); color:var(--seal) }
+  .toast { position:absolute; left:50%; bottom:58px; transform:translateX(-50%) translateY(10px); background:var(--ink); color:#fff; font-size:12.5px; padding:7px 12px; border-radius:10px; opacity:0; transition:all .3s; pointer-events:none; white-space:nowrap; z-index:5 } .toast.on { opacity:1; transform:translateX(-50%) }
+  .ghost { position:absolute; width:22px; height:22px; pointer-events:none; z-index:6; opacity:0; transition:left .6s cubic-bezier(.4,0,.2,1), top .6s cubic-bezier(.4,0,.2,1), opacity .3s }
+  .ghost.on { opacity:1 } .ghost.click svg { transform:scale(.82) } .ghost svg { transition:transform .12s; filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)) }
+
+  /* sections */
+  section { padding:72px 0 } h2 { font-family:var(--serif); font-size:clamp(28px,3.4vw,38px); letter-spacing:-.01em; margin:0 0 10px; font-weight:600; line-height:1.15 } .sub { color:var(--ink2); font-size:17px; max-width:660px; margin:0 0 34px }
+  .kicker { font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--seal); margin-bottom:8px }
+
+  /* walkthrough */
+  .walk { display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:start }
+  .tabs { display:grid; gap:10px }
+  .tab { text-align:left; border:1px solid var(--line); background:var(--card); border-radius:16px; padding:16px 18px; position:relative; overflow:hidden; transition:border-color .2s, box-shadow .2s }
+  .tab b { font-family:var(--serif); font-size:14px; color:var(--seal) } .tab h3 { margin:4px 0 4px; font-size:17px } .tab p { margin:0; color:var(--ink2); font-size:14px; display:none } .tab.on p { display:block }
+  .tab.on { border-color:#bcd8cf; box-shadow:0 18px 40px -30px rgba(15,92,74,.6) }
+  .tab .bar { position:absolute; left:0; bottom:0; height:3px; width:0; background:var(--seal) }
+  .screen { border-radius:18px; border:1px solid var(--line); background:var(--card); box-shadow:0 40px 80px -48px rgba(23,32,47,.45); overflow:hidden; position:sticky; top:90px }
+  .screen .chrome .url { font-family:ui-monospace,monospace; font-size:11.5px }
+  .screen video { display:block; width:100%; height:auto; background:#fff; aspect-ratio:1040/560; object-fit:contain }
+  .screen .cap { font-size:12.5px; color:var(--ink3); padding:9px 14px; border-top:1px solid var(--line); display:flex; justify-content:space-between }
+
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center }
+  .shot { border-radius:18px; border:1px solid var(--line); background:var(--card); box-shadow:0 40px 80px -48px rgba(23,32,47,.45); overflow:hidden } .shot img { display:block; width:100% }
+  ul.ticks { list-style:none; padding:0; margin:0; display:grid; gap:12px } ul.ticks li { padding-left:30px; position:relative; color:var(--ink2) } ul.ticks li::before { content:'✓'; position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:50%; background:var(--soft); color:var(--seal); display:grid; place-items:center; font-size:12px; font-weight:800 }
   ul.ticks b { color:var(--ink) }
-  .quote { font-family:var(--serif); font-size:26px; line-height:1.35; max-width:820px; margin:0 auto; text-align:center }
-  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px } .tile { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px } .tile h4 { margin:0 0 6px; font-size:15px } .tile p { margin:0; font-size:14px; color:var(--ink2) } .tile code { font-size:12.5px; color:var(--seal) }
-  footer { border-top:1px solid var(--line); padding:30px 0 50px; color:var(--ink3); font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px } footer a { color:var(--ink2); margin-right:18px }
-  .fade { opacity:0; transform:translateY(10px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1) } .fade.in { opacity:1; transform:none }
-  @media (max-width: 880px) { .hero, .split, .steps, .grid4 { grid-template-columns:1fr } nav .links { display:none } }
-  @media (prefers-reduced-motion: reduce) { .fade { opacity:1; transform:none; transition:none } .caret { animation:none } }
+
+  .meter { display:grid; gap:10px; margin-top:22px }
+  .mrow { display:grid; grid-template-columns:120px 1fr 44px; gap:12px; align-items:center; font-size:13.5px; color:var(--ink2); cursor:pointer; padding:6px 8px; border-radius:10px } .mrow:hover, .mrow.on { background:#fff }
+  .mrow .track { height:8px; border-radius:99px; background:#ebe8df; overflow:hidden } .mrow .track i { display:block; height:100%; width:0; background:var(--seal); border-radius:99px; transition:width 1s cubic-bezier(.2,.8,.2,1) }
+  .mrow em { font-style:normal; font-weight:700; color:var(--ink); text-align:right }
+  .mexplain { font-size:13.5px; color:var(--ink2); background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:12px; min-height:48px }
+
+  .quote { font-family:var(--serif); font-size:clamp(21px,2.4vw,27px); line-height:1.38; max-width:840px; margin:0 auto; text-align:center }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:34px }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; text-align:center } .stat b { display:block; font-family:var(--serif); font-size:30px; color:var(--seal) } .stat span { font-size:13.5px; color:var(--ink2) }
+
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px } .tile { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; transition:transform .2s, box-shadow .2s, border-color .2s } .tile:hover { transform:translateY(-3px); border-color:#bcd8cf; box-shadow:0 22px 40px -30px rgba(15,92,74,.55) }
+  .tile h4 { margin:0 0 6px; font-size:15px } .tile p { margin:0; font-size:14px; color:var(--ink2) } .tile code { font-size:12.5px; color:var(--seal) }
+
+  .final { background:var(--seal); color:#eaf3ef; border-radius:24px; padding:44px; display:grid; grid-template-columns:1.3fr .7fr; gap:24px; align-items:center; position:relative; overflow:hidden }
+  .final h2 { color:#fff } .final p { margin:0; color:#cfe3dc; font-size:16.5px } .final .cta { justify-content:flex-end; margin:0 } .final .btn { border-color:rgba(255,255,255,.25) } .final .btn.w { background:#fff; color:var(--seal); border-color:#fff } .final .btn.g { background:transparent; color:#fff }
+  .final::after { content:'COUNTER · SIGNED · '; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%; border:2px solid rgba(255,255,255,.14); font-family:var(--serif); font-size:11px; color:rgba(255,255,255,.18); display:grid; place-items:center; letter-spacing:.2em }
+
+  /* footer */
+  footer { border-top:1px solid var(--line); margin-top:72px; padding:48px 0 30px; color:var(--ink2); font-size:14px; background:#f7f5f0 }
+  .fgrid { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:28px }
+  .fgrid h6 { margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3) }
+  .fgrid ul { list-style:none; margin:0; padding:0; display:grid; gap:8px } .fgrid a { color:var(--ink2); text-decoration:none } .fgrid a:hover { color:var(--seal) }
+  .fgrid .about p { margin:12px 0 0; max-width:320px; color:var(--ink3) }
+  .fbottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:36px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink3); font-size:13px }
+
+  .fade { opacity:0; transform:translateY(12px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1) } .fade.in { opacity:1; transform:none }
+
+  @media (max-width: 960px) {
+    .hero, .split, .walk, .grid4, .stats, .final, .fgrid { grid-template-columns:1fr }
+    .hero { padding-top:20px; gap:32px }
+    .links { display:none } .burger { display:grid }
+    .drawer { display:block; position:fixed; left:0; right:0; top:66px; background:#fbfaf7; border-bottom:1px solid var(--line); padding:8px 24px 22px; transform:translateY(-8px); opacity:0; visibility:hidden; transition:all .22s; z-index:49; box-shadow:0 30px 40px -30px rgba(23,32,47,.35) }
+    .drawer.open { transform:none; opacity:1; visibility:visible }
+    .drawer a { display:block; padding:13px 2px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600; font-size:16px } .drawer a.btn { display:flex; border:0; margin-top:14px; justify-content:center; color:#fff }
+    .screen { position:relative; top:0 } .final { padding:30px } .final .cta { justify-content:flex-start } .fgrid { gap:22px } .grid4 { grid-template-columns:1fr 1fr }
+    section { padding:56px 0 }
+  }
+  @media (max-width: 520px) { .sealed > h5, .sealed > .who, .sealed > p { padding-right:80px } .stamp { width:70px; height:70px; font-size:10.5px } .grid4 { grid-template-columns:1fr } .dbody { padding:12px } .sign input[type=text] { width:100% } .phead .tot b { font-size:16px } .mrow { grid-template-columns:96px 1fr 40px } }
+  @media (prefers-reduced-motion: reduce) { .fade { opacity:1; transform:none; transition:none } .caret, .live::before, .hint { animation:none } html { scroll-behavior:auto } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="logo" href="./"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5.5 15.5c1.6-3.6 3.1-5.4 4.4-5.4 1.5 0 .2 4.4 1.7 4.4 1 0 1.8-2.6 3-2.6.8 0 .9 1.4 1.9 1.4" stroke="#F4EFE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h13" stroke="#F4EFE3" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></svg></i>Countersign</a>
-    <div class="links"><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#atlassian">Built on Atlassian</a><a href="https://github.com/blockchaincali/countersign">GitHub</a></div>
-  </nav>
+<header id="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="./" aria-label="Countersign home"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5.5 15.5c1.6-3.6 3.1-5.4 4.4-5.4 1.5 0 .2 4.4 1.7 4.4 1 0 1.8-2.6 3-2.6.8 0 .9 1.4 1.9 1.4" stroke="#F4EFE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h13" stroke="#F4EFE3" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></svg></i>Countersign</a>
+      <div class="links"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#atlassian">Built on Atlassian</a><a href="https://github.com/blockchaincali/countersign">GitHub</a><a class="btn p" href="https://github.com/blockchaincali/countersign/blob/main/TESTING.md">Install</a></div>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </nav>
+  </div>
+</header>
+  <div class="drawer" id="drawer">
+    <a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#atlassian">Built on Atlassian</a><a href="https://github.com/blockchaincali/countersign">GitHub</a>
+    <a class="btn p" href="https://github.com/blockchaincali/countersign/blob/main/TESTING.md">Install Countersign</a>
+  </div>
 
+<main>
+<div class="wrap">
   <div class="hero">
     <div>
       <span class="eyebrow">For agencies, studios &amp; freelancers on Jira</span>
       <h1>Your client signs off on <em>the work</em>, not the hours.</h1>
       <p class="lede">Countersign turns a month of finished Jira work into an acceptance pack, with the proof behind every line. Your client accepts, disputes and countersigns in your customer portal. Accepted work goes straight to the invoice.</p>
-      <div class="typed" id="typed"><span class="caret"></span></div>
-      <div class="cta"><a class="btn p" href="https://github.com/blockchaincali/countersign/blob/main/TESTING.md">Try it in three minutes</a><a class="btn" href="#how">See how it works</a></div>
+      <div class="typed" id="typed" aria-hidden="true"><span class="caret"></span></div>
+      <div class="cta"><a class="btn p" href="https://github.com/blockchaincali/countersign/blob/main/TESTING.md">Try it in three minutes</a><a class="btn" href="#how">See it in Jira</a></div>
       <div class="badges"><span>Runs on Atlassian</span><span>No data leaves your site</span><span>Rovo agent + MCP</span><span>Teamwork Graph</span></div>
     </div>
-    <div class="shot fade"><img src="assets/client-portal.png" alt="A client reviewing an acceptance pack in the Jira Service Management portal: each deliverable with its pull request, deployment, Loom walkthrough and acceptance criteria, with accept and dispute buttons." /></div>
+
+    <!-- Live, clickable client view -->
+    <div class="demo fade" id="demo" aria-label="Interactive demo of the client's acceptance pack">
+      <div class="chrome"><span class="dots"><b></b><b></b><b></b></span><span class="url">Northwind Client Portal · NCP-4</span><span class="live">Try it</span></div>
+      <div class="dbody" id="dbody">
+        <div class="sealed" id="sealed">
+          <h5>Signed acceptance</h5>
+          <div class="who" id="sealWho">TerraFirm</div>
+          <p id="sealSum">countersigned Northwind Storefront · December 2026</p>
+          <code id="fp">Fingerprint …</code>
+          <div class="stamp">COUNTER<br/>SIGNED</div>
+        </div>
+        <div class="phead">
+          <span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5.5 15.5c1.6-3.6 3.1-5.4 4.4-5.4 1.5 0 .2 4.4 1.7 4.4 1 0 1.8-2.6 3-2.6.8 0 .9 1.4 1.9 1.4" stroke="#F4EFE3" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div><h3>Northwind Studio · December 2026</h3><p>Review each deliverable and its proof, then countersign.</p></div>
+          <div class="tot"><small>Total</small><b id="total">$3,467.50</b></div>
+          <div class="ring" aria-live="polite"><svg width="44" height="44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" id="ringFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg><span id="ringTxt">0/4</span></div>
+        </div>
+        <div class="note">Here is everything we shipped in December. Each item links to the work itself.</div>
+        <div id="lines"></div>
+        <div class="sign" id="sign">
+          <h5>Countersign</h5>
+          <p class="sum" id="signSum">Decide every line to unlock your signature.</p>
+          <div class="srow"><input type="text" id="name" placeholder="Your full name" maxlength="40" disabled aria-label="Your full name" /><div class="sig" id="sig"></div></div>
+          <label><input type="checkbox" id="confirm" disabled /> I confirm these decisions on behalf of my organisation.</label>
+          <button class="go" id="go" disabled>Countersign</button>
+        </div>
+        <div class="agency" id="agency">
+          <b>Meanwhile, in the agency's Jira</b>
+          <div id="agencyText"></div>
+        </div>
+      </div>
+      <div class="dfoot"><span id="dstatus">Click Accept or Dispute on each line.</span><span><button id="auto">▶ Watch it</button> <button id="reset">Reset</button></span></div>
+      <div class="toast" id="toast"></div>
+      <div class="ghost" id="ghost"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" fill="#17202f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    </div>
   </div>
 </div>
 
 <section id="how">
   <div class="wrap">
+    <div class="kicker fade">Recorded in a real Jira site</div>
     <h2 class="fade">From done to paid, in three steps.</h2>
-    <p class="sub fade">Everything happens where the work already lives: Jira for your team, the service portal for your client.</p>
-    <div class="steps">
-      <div class="step fade"><b>01 · Gather</b><h3>Draft the month's pack</h3><p>Pick a month. Countersign collects every work item resolved in a Done status, with logged hours, price and proof. Edit the wording your client will read.</p></div>
-      <div class="step fade"><b>02 · Review</b><h3>Your client checks the proof</h3><p>The pack lands in your customer portal on the client's behalf, so they need no Jira licence. They open the pull request, the Loom, the criteria, and accept or dispute each line.</p></div>
-      <div class="step fade"><b>03 · Countersign</b><h3>Signed, sealed, invoiced</h3><p>The client types their name to countersign. Disputes become work items in their own words. Accepted lines export to an invoice, with links to the proof.</p></div>
+    <p class="sub fade">Everything happens where the work already lives: Jira for your team, the service portal for your client. These clips are the actual app, running on Atlassian.</p>
+    <div class="walk">
+      <div class="tabs" role="tablist">
+        <button class="tab on fade" role="tab" aria-selected="true" data-i="0"><b>01 · Gather</b><h3>Draft the month's pack</h3><p>Pick a month. Countersign collects every work item resolved in a Done status, with logged hours, price and proof from pull requests, Looms, designs and acceptance criteria. Edit the wording your client will read.</p><i class="bar"></i></button>
+        <button class="tab fade" role="tab" aria-selected="false" data-i="1"><b>02 · Review</b><h3>Your client checks the proof</h3><p>The pack lands in your customer portal on the client's behalf, so they need no Jira licence. They open the proof and accept or dispute each line, in their own words.</p><i class="bar"></i></button>
+        <button class="tab fade" role="tab" aria-selected="false" data-i="2"><b>03 · Countersign</b><h3>Signed, sealed, invoiced</h3><p>The client types their name to countersign, and the pack is sealed with a fingerprint. Disputes become work items. Accepted lines export to an invoice with links to the proof.</p><i class="bar"></i></button>
+      </div>
+      <div class="screen fade">
+        <div class="chrome"><span class="dots"><b></b><b></b><b></b></span><span class="url" id="surl">one-atlas.atlassian.net / Northwind Storefront / Countersign</span></div>
+        <video id="vid" muted playsinline preload="metadata" poster="assets/clips/draft.jpg" src="assets/clips/draft.mp4"></video>
+        <div class="cap"><span id="scap">Agency view · Jira</span><span id="stime">0:00</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="proof" style="background:#f4f2ec">
+<section id="proof" style="background:var(--paper2)">
   <div class="wrap split">
-    <div class="shot fade"><img src="assets/agency-draft.png" alt="The agency's Countersign page in Jira: finished work for the month with proof chips, logged hours and a warning about a deliverable with no proof." /></div>
     <div class="fade">
+      <div class="kicker">Proof strength</div>
       <h2>Every line, with its receipts.</h2>
-      <p class="sub">Countersign merges proof from everywhere a deliverable leaves a trace, and warns you about the lines clients dispute most: the ones with none.</p>
+      <p class="sub" style="margin-bottom:0">Countersign merges proof from everywhere a deliverable leaves a trace, and scores each line, so you can fix the weak ones before your client sees them.</p>
+      <div class="meter" id="meter">
+        <div class="mrow" data-k="0"><span>Checkout flow</span><div class="track"><i data-w="100"></i></div><em>●●●</em></div>
+        <div class="mrow" data-k="1"><span>Search filters</span><div class="track"><i data-w="67"></i></div><em>●●○</em></div>
+        <div class="mrow" data-k="2"><span>Hero redesign</span><div class="track"><i data-w="67"></i></div><em>●●○</em></div>
+        <div class="mrow" data-k="3"><span>CSV export</span><div class="track"><i data-w="33"></i></div><em>●○○</em></div>
+      </div>
+      <div class="mexplain" id="mexplain">Hover a line to see what backs it up.</div>
+    </div>
+    <div class="fade">
       <ul class="ticks">
         <li><b>Pull requests, repositories and deployments</b> from Atlassian's Teamwork Graph</li>
         <li><b>Loom walkthroughs, Confluence pages and designs</b> linked on the work item</li>
         <li><b>Acceptance criteria</b> read from checklists, with what was checked off</li>
         <li><b>Logged hours</b>, priced by rate or fixed fee, editable before you send</li>
+        <li><b>A warning on thin lines</b>: the ones clients dispute most are the ones with no proof</li>
       </ul>
     </div>
   </div>
@@ -94,7 +283,9 @@
 
 <section>
   <div class="wrap split">
+    <div class="shot fade"><img src="assets/clips/sealed.jpg" alt="The agency's view of a countersigned pack in Jira: 12 deliverables, $8,055 accepted, $585 disputed, the client's signature, a COUNTERSIGNED stamp and a SHA-256 fingerprint." loading="lazy" /></div>
     <div class="fade">
+      <div class="kicker">Tamper-evident</div>
       <h2>A countersignature that means something.</h2>
       <p class="sub">When you send a pack, Countersign fingerprints exactly what your client sees. They can sign only when every line has a decision and nothing has changed since you sent it.</p>
       <ul class="ticks">
@@ -103,16 +294,23 @@
         <li><b>A public summary</b> on the request: who signed, when, what was accepted.</li>
       </ul>
     </div>
-    <div class="shot fade"><img src="assets/client-signed.png" alt="A countersigned acceptance pack with the signer's name, date, accepted total, a SHA-256 fingerprint and a COUNTERSIGNED stamp." /></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap"><p class="quote fade">"Hours are a guess to a client. Delivered work is evidence. Countersign puts the evidence in front of the person who approves the spend, and records exactly what they agreed to."</p></div>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <p class="quote fade">"Hours are a guess to a client. Delivered work is evidence. Countersign puts the evidence in front of the person who approves the spend, and records exactly what they agreed to."</p>
+    <div class="stats">
+      <div class="stat fade"><b>0</b><span>Jira licences your client needs</span></div>
+      <div class="stat fade"><b>1</b><span>click from finished work to a drafted pack</span></div>
+      <div class="stat fade"><b>0</b><span>servers or outbound calls. Runs on Atlassian</span></div>
+    </div>
+  </div>
 </section>
 
 <section id="atlassian">
   <div class="wrap">
+    <div class="kicker fade">Forge app</div>
     <h2 class="fade">Built on Atlassian, end to end.</h2>
     <p class="sub fade">A Forge app with no servers of its own and no outbound calls. Your data stays in your site's Forge storage.</p>
     <div class="grid4">
@@ -125,21 +323,203 @@
 </section>
 
 <div class="wrap">
-  <footer>
-    <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/blockchaincali/countersign/issues">Support</a><a href="https://github.com/blockchaincali/countersign">Source (MIT)</a></div>
-    <div>Countersign · Built for Atlassian Codegeist 2026 · Sample data shown in screenshots is fictional.</div>
-  </footer>
+  <div class="final fade">
+    <div><h2>Stop chasing sign-off over email.</h2><p>Install Countersign on your Jira site, draft last month's pack, and send it to a client today.</p></div>
+    <div class="cta"><a class="btn w" href="https://github.com/blockchaincali/countersign/blob/main/TESTING.md">Install Countersign</a><a class="btn g" href="#demo">Try the demo</a></div>
+  </div>
 </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about">
+        <a class="logo" href="./"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5.5 15.5c1.6-3.6 3.1-5.4 4.4-5.4 1.5 0 .2 4.4 1.7 4.4 1 0 1.8-2.6 3-2.6.8 0 .9 1.4 1.9 1.4" stroke="#F4EFE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Countersign</a>
+        <p>Client acceptance packs from finished Jira work, with proof behind every line.</p>
+      </div>
+      <div><h6>Product</h6><ul><li><a href="#demo">Live demo</a></li><li><a href="#how">How it works</a></li><li><a href="#proof">Proof strength</a></li><li><a href="#atlassian">Built on Atlassian</a></li></ul></div>
+      <div><h6>Resources</h6><ul><li><a href="https://github.com/blockchaincali/countersign/blob/main/TESTING.md">Install &amp; test guide</a></li><li><a href="https://github.com/blockchaincali/countersign">Source code (MIT)</a></li><li><a href="https://github.com/blockchaincali/countersign/issues">Support</a></li></ul></div>
+      <div><h6>Legal</h6><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Countersign · Built for Atlassian Codegeist 2026</span><span>Sample data shown on this page is fictional.</span></div>
+  </div>
+</footer>
 
 <script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header + mobile menu */
+  const header = $('header'), burger = $('#burger'), drawer = $('#drawer');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const setMenu = (open) => { drawer.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+  addEventListener('resize', () => innerWidth > 960 && setMenu(false));
+
+  /* typed line */
   const phrases = ['Every line comes with its proof.', 'Disputes become work items, in the client\u2019s own words.', 'Accepted work, ready to invoice.', 'No Jira licence needed for your client.'];
-  const el = document.getElementById('typed'); let i = 0, n = 0, del = false;
-  function tick() { const f = phrases[i % phrases.length];
-    if (!del && n < f.length) n++; else if (!del) { del = true; return setTimeout(tick, 2000); } else if (n > 0) n--; else { del = false; i++; }
-    el.innerHTML = f.slice(0, n) + '<span class="caret"></span>'; setTimeout(tick, del ? 18 : 38); }
-  tick();
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: .12 });
+  const tel = $('#typed'); let pi = 0, n = 0, del = false;
+  (function tick() { const f = phrases[pi % phrases.length];
+    if (!del && n < f.length) n++; else if (!del) { del = true; return setTimeout(tick, 2000); } else if (n > 0) n--; else { del = false; pi++; }
+    tel.innerHTML = f.slice(0, n) + '<span class="caret"></span>'; setTimeout(tick, del ? 18 : 38); })();
+
+  /* reveal */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.fade').forEach((x) => io.observe(x));
+
+  /* ---------- live demo ---------- */
+  const LINES = [
+    { t: 'One-page checkout with saved cards', by: 'Ada Okafor', h: 14, amt: 1330, chips: [['☑', '3 of 3 criteria', 'Guest checkout · saved cards · mobile Safari'], ['⑂', 'storefront #42', 'Pull request, merged Dec 14'], ['⇪', 'Deployed to production', 'From Teamwork Graph'], ['▶', 'Loom walkthrough', '2 min 40 s']] },
+    { t: 'Order confirmation emails in four languages', by: 'Tomás Reyes', h: 6.5, amt: 617.5, chips: [['☑', '2 of 2 criteria', 'EN, FR, DE, ES templates · copy approved'], ['⑂', 'storefront #45', 'Pull request, merged Dec 17']], reason: 'The German emails still have English subject lines.' },
+    { t: 'Product search: typo tolerance and filters', by: 'Ada Okafor', h: 11, amt: 1045, chips: [['☑', '2 of 3 criteria', '“sneekers” finds sneakers · filters work · <300 ms not yet'], ['⑂', 'storefront #47', 'Pull request, merged Dec 18'], ['⇪', 'Preview deployment', 'From Teamwork Graph']] },
+    { t: 'Homepage hero redesign', by: 'Lena Park', h: 5, amt: 475, chips: [['◐', 'Figma: hero, final', 'Design file'], ['☑', '1 of 1 criteria', 'Client signed off on the design']] },
+  ];
+  const fmt = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const state = LINES.map(() => ({ d: null, why: '' }));
+  const linesEl = $('#lines'), dbody = $('#dbody');
+  $('#total').textContent = fmt(LINES.reduce((a, l) => a + l.amt, 0));
+  LINES.forEach((l, i) => {
+    const el = document.createElement('div'); el.className = 'line'; el.dataset.i = i;
+    el.innerHTML = `<div class="ltop"><div><h4>${l.t}</h4><div class="meta">by ${l.by} · ${l.h} h <span class="pill a">● Accepted</span><span class="pill d">● Disputed</span></div></div><span class="amt">${fmt(l.amt)}</span></div>
+      <div class="chips">${l.chips.map((c) => `<span class="chip" data-tip="${c[2]}">${c[0]} ${c[1]}</span>`).join('')}</div>
+      <div class="quoted"></div>
+      <div class="why"><textarea maxlength="160" placeholder="What's wrong? Your words go to the agency as a work item." aria-label="Dispute reason"></textarea>
+        <div class="row">${l.reason ? `<button class="sug" type="button">Use: “${l.reason}”</button>` : ''}<button class="save" type="button">Send dispute</button></div></div>
+      <div class="acts"><button class="ok" type="button">✓ Accept</button><button class="no" type="button">Dispute</button></div>`;
+    linesEl.appendChild(el);
+    el.querySelector('.ok').onclick = () => { stopAuto(); decide(i, 'acc'); };
+    el.querySelector('.no').onclick = () => { stopAuto(); openWhy(i); };
+    el.querySelector('.save').onclick = () => { stopAuto(); saveWhy(i); };
+    const sug = el.querySelector('.sug'); if (sug) sug.onclick = () => { stopAuto(); el.querySelector('textarea').value = l.reason; };
+  });
+  const lineEl = (i) => linesEl.children[i];
+  const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'Try it: click Accept';
+  lineEl(0).appendChild(hint);
+  let sealedDone = false;
+
+  function openWhy(i) { const el = lineEl(i); el.querySelector('.why').classList.add('open'); el.querySelector('textarea').focus({ preventScroll: true }); hint.remove(); }
+  function saveWhy(i) {
+    const el = lineEl(i), ta = el.querySelector('textarea'), v = ta.value.trim();
+    if (v.length < 5) { ta.style.borderColor = 'var(--red)'; toast('A dispute needs a reason (5+ characters)'); return; }
+    state[i].why = v; el.querySelector('.quoted').innerHTML = `<b>Your note:</b> “${v.replace(/</g, '&lt;')}”`; el.querySelector('.quoted').classList.add('on');
+    el.querySelector('.why').classList.remove('open'); decide(i, 'dis');
+  }
+  function decide(i, d) {
+    if (sealedDone) return; hint.remove();
+    state[i].d = d; const el = lineEl(i); el.classList.toggle('acc', d === 'acc'); el.classList.toggle('dis', d === 'dis');
+    if (d === 'acc') { el.querySelector('.why').classList.remove('open'); el.querySelector('.quoted').classList.remove('on'); }
+    refresh();
+  }
+  function refresh() {
+    const done = state.filter((s) => s.d).length, acc = state.reduce((a, s, i) => a + (s.d === 'acc' ? LINES[i].amt : 0), 0), dis = state.filter((s) => s.d === 'dis').length;
+    $('#ringTxt').textContent = `${done}/${LINES.length}`; $('#ringFg').style.strokeDashoffset = 113.1 * (1 - done / LINES.length);
+    const ready = done === LINES.length, sign = $('#sign');
+    sign.classList.toggle('ready', ready); $('#name').disabled = !ready; $('#confirm').disabled = !ready;
+    $('#signSum').textContent = ready ? `You accepted ${state.length - dis} deliverable${state.length - dis === 1 ? '' : 's'} (${fmt(acc)})${dis ? ` and disputed ${dis}. The agency gets a work item for each dispute, with your note.` : '.'}` : `Decide every line to unlock your signature. ${done} of ${LINES.length} decided.`;
+    $('#dstatus').textContent = ready ? 'Type your name, confirm, and countersign.' : 'Click Accept or Dispute on each line.';
+    canGo();
+  }
+  const canGo = () => { $('#go').disabled = !($('#name').value.trim().length >= 2 && $('#confirm').checked && state.every((s) => s.d)); };
+  $('#name').addEventListener('input', (e) => { $('#sig').textContent = e.target.value; canGo(); });
+  $('#confirm').addEventListener('change', canGo);
+  $('#go').addEventListener('click', seal);
+
+  async function seal() {
+    if (sealedDone) return; sealedDone = true;
+    const who = $('#name').value.trim(), content = JSON.stringify(LINES.map((l, i) => [l.t, l.amt, state[i].d, state[i].why]));
+    let hex = '';
+    try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(content)); hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
+    catch { hex = Array.from({ length: 64 }, () => '0123456789abcdef'[Math.random() * 16 | 0]).join(''); }
+    const acc = state.reduce((a, s, i) => a + (s.d === 'acc' ? LINES[i].amt : 0), 0);
+    $('#sealWho').textContent = who; $('#sealSum').textContent = `countersigned Northwind Storefront · December 2026 · accepted ${fmt(acc)}`;
+    $('#fp').textContent = 'Fingerprint ' + hex;
+    $('#sign').style.display = 'none'; linesEl.querySelectorAll('.acts, .why').forEach((x) => x.style.display = 'none');
+    $('#sealed').classList.add('on'); dbody.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const disputes = state.map((s, i) => s.d === 'dis' ? i : -1).filter((i) => i >= 0);
+    const acceptedN = state.filter((s) => s.d === 'acc').length;
+    $('#agencyText').innerHTML = `<div class="wi">Pack marked <b>Countersigned</b> · ${acceptedN} line${acceptedN === 1 ? '' : 's'} ready to invoice (${fmt(acc)})</div>` +
+      disputes.map((i, k) => `<div class="wi"><span>NW-${7 + k}</span> Dispute: ${LINES[i].t} — “${state[i].why.replace(/</g, '&lt;')}”</div>`).join('');
+    $('#agency').classList.add('on');
+    $('#dstatus').textContent = 'Sealed. Any change to the pack would break the fingerprint.';
+    toast(disputes.length ? `Countersigned · ${disputes.length} dispute${disputes.length > 1 ? 's' : ''} sent to the agency` : 'Countersigned · ready to invoice');
+  }
+
+  let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+
+  function reset() {
+    stopAuto(); sealedDone = false; state.forEach((s) => { s.d = null; s.why = ''; });
+    [...linesEl.children].forEach((el) => { el.classList.remove('acc', 'dis'); el.querySelector('.why').classList.remove('open'); el.querySelector('textarea').value = ''; el.querySelector('textarea').style.borderColor = ''; el.querySelector('.quoted').classList.remove('on'); el.querySelectorAll('.acts, .why').forEach((x) => x.style.display = ''); });
+    $('#name').value = ''; $('#sig').textContent = ''; $('#confirm').checked = false; $('#sign').style.display = '';
+    $('#sealed').classList.remove('on'); $('#agency').classList.remove('on'); dbody.scrollTo({ top: 0 }); refresh();
+  }
+  $('#reset').onclick = reset;
+
+  /* autoplay with a ghost cursor */
+  const demo = $('#demo'), ghost = $('#ghost'); let running = false, runId = 0;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function moveTo(el, id) {
+    if (id !== runId) throw 0;
+    const db = dbody.getBoundingClientRect(), r0 = el.getBoundingClientRect();
+    if (r0.top < db.top + 20 || r0.bottom > db.bottom - 20) { dbody.scrollTop += r0.top - db.top - db.height / 2.4; await sleep(380); }
+    const d = demo.getBoundingClientRect(), r = el.getBoundingClientRect();
+    ghost.classList.add('on'); ghost.style.left = (r.left - d.left + r.width * .55) + 'px'; ghost.style.top = (r.top - d.top + r.height * .55) + 'px';
+    await sleep(650); if (id !== runId) throw 0;
+    ghost.classList.add('click'); await sleep(140); ghost.classList.remove('click');
+  }
+  async function typeInto(el, text, id) { for (const ch of text) { if (id !== runId) throw 0; el.value += ch; el.dispatchEvent(new Event('input')); await sleep(55); } }
+  async function play() {
+    if (running) return; reset(); running = true; const id = ++runId; $('#auto').textContent = '■ Stop';
+    try {
+      for (const i of [0, 2, 3]) { await moveTo(lineEl(i).querySelector('.ok'), id); decide(i, 'acc'); await sleep(350); }
+      const l1 = lineEl(1); await moveTo(l1.querySelector('.no'), id); openWhy(1); await sleep(300);
+      await typeInto(l1.querySelector('textarea'), LINES[1].reason, id); await sleep(250);
+      await moveTo(l1.querySelector('.save'), id); saveWhy(1); await sleep(500);
+      await moveTo($('#name'), id); await typeInto($('#name'), 'Ada Mensah', id); await sleep(250);
+      await moveTo($('#confirm'), id); $('#confirm').checked = true; canGo(); await sleep(300);
+      await moveTo($('#go'), id); await seal();
+    } catch (e) {}
+    ghost.classList.remove('on'); running = false; $('#auto').textContent = '▶ Watch it';
+  }
+  function stopAuto() { if (running) { runId++; running = false; ghost.classList.remove('on'); $('#auto').textContent = '▶ Watch it'; } }
+  $('#auto').onclick = () => running ? stopAuto() : play();
+  refresh();
+
+  /* ---------- walkthrough clips ---------- */
+  const CLIPS = [
+    { src: 'assets/clips/draft.mp4', poster: 'assets/clips/draft.jpg', url: 'one-atlas.atlassian.net / Northwind Storefront / Countersign', cap: 'Agency view · Jira' },
+    { src: 'assets/clips/review.mp4', poster: 'assets/clips/review.jpg', url: 'one-atlas.atlassian.net / servicedesk / customer / portal / NCP-4', cap: 'Client view · Service Management portal' },
+    { src: 'assets/clips/sealed.mp4', poster: 'assets/clips/sealed.jpg', url: 'one-atlas.atlassian.net / Northwind Storefront / Countersign', cap: 'Agency view · countersigned and invoiced' },
+  ];
+  const vid = $('#vid'), tabs = [...document.querySelectorAll('.tab')]; let cur = 0, inView = false;
+  function show(i, play = true) {
+    cur = i; tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.querySelector('.bar').style.width = '0'; });
+    const c = CLIPS[i]; vid.poster = c.poster; vid.src = c.src; $('#surl').textContent = c.url; $('#scap').textContent = c.cap;
+    if (play && inView && !reduce) vid.play().catch(() => {});
+  }
+  tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+  vid.addEventListener('timeupdate', () => { if (!vid.duration) return; tabs[cur].querySelector('.bar').style.width = (100 * vid.currentTime / vid.duration) + '%'; const s = Math.floor(vid.currentTime); $('#stime').textContent = `0:${String(s).padStart(2, '0')}`; });
+  vid.addEventListener('ended', () => show((cur + 1) % CLIPS.length));
+  vid.addEventListener('click', () => vid.paused ? vid.play() : vid.pause());
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !reduce) vid.play().catch(() => {}); else vid.pause(); }, { threshold: .35 }).observe(vid);
+
+  /* ---------- proof meter ---------- */
+  const EXPLAIN = [
+    'Checkout flow: 3 of 3 criteria checked, pull request #42, production deployment and a Loom walkthrough. Strong.',
+    'Search filters: pull request and preview deployment, but 1 criterion is still open. Worth a note to the client.',
+    'Hero redesign: a Figma file and a client sign-off checkbox. No code proof, which is normal for design work.',
+    'CSV export: a pull request only. Countersign flags thin lines like this before you send.',
+  ];
+  const rows = [...document.querySelectorAll('.mrow')];
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { rows.forEach((r, k) => setTimeout(() => r.querySelector('i').style.width = r.querySelector('i').dataset.w + '%', k * 140)); o.disconnect(); } }, { threshold: .4 }).observe($('#meter'));
+  rows.forEach((r) => { const on = () => { rows.forEach((x) => x.classList.toggle('on', x === r)); $('#mexplain').textContent = EXPLAIN[r.dataset.k]; }; r.addEventListener('mouseenter', on); r.addEventListener('click', on); });
+
+  /* start the demo by itself once, if the visitor hasn't touched it */
+  let touched = false; demo.addEventListener('pointerdown', () => { touched = true; }, { capture: true });
+  if (!reduce) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => { if (!touched && !state.some((s) => s.d)) play(); }, 3500); } }, { threshold: .5 }).observe(demo);
+})();
 </script>
 </body>
 </html>
