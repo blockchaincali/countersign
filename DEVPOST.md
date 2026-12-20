@@ -9,12 +9,11 @@
 - Install and test guide: https://github.com/blockchaincali/countersign/blob/main/TESTING.md
 - Installation link: https://developer.atlassian.com/console/install/73f9c625-d562-4184-b9e3-9b750bab7dec?signature=AYABeCkx95OmQF9gEvVGG217Z8UAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBQfXg1d%2FeK1ZR2hNBHn2qIAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDF1IZhIqLPO1UW6C5QIBEIA77rN7tUJrJ9vOQ7K%2Fq97qeUCerMoaSTtDa7bStINErQDmrzt3E%2FVxcjvmV%2FhFbxyaEz%2FrHI9wFXnMjCgAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgENcxGqnt%2FeYJ2XgxYe3NHuAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMBgblo5hZvVkNLZ1eAgEQgDtqYAppa2LlQoRGh1Qs2vQ9BbHcpW2hlchHOtef4lOUpIsQacv4yrOxL29Xe8JigyrgR%2BEb4cUWxutmdwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWi7n6KbaZZN9l8gzSw9U4YAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz9gx65aSgNnj%2FAXDACARCAOwkMhgJ%2BNxBOeuhruQgoepjy97sx1y1h%2Ff2BdFBLIaIGVF%2FAVJk5dKc51CcLJ7VfJDTmOZld8waC8JEPAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE0cd6If8gs%2B1qaZ15NYmRb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKSd%2BElO%2BEjoXR9VwrwojslDFuRhg%2FTsolSLhYkjWQ3FFW6098TZXejghJQm6xdUTby7H%2Bzu9qUJuEX6dNKnmJUFDs%3D&product=jira
 - Forge App ID: `ari:cloud:ecosystem::app/73f9c625-d562-4184-b9e3-9b750bab7dec`
-- Marketplace review ticket: _(link after submitting the listing)_
 
 **Tagline:** Your client signs off on the work, not the hours.
 
 **Category:** Apps for Business Teams
-**Bonus prize:** Best Marketplace published app (also uses `rovo:agent` with reusable actions and a `rovo:skill`, `rovo:mcp`, and the Teamwork Graph API)
+**Bonus prize:** Best app with Atlassian MCP (`rovo:mcp` with five tools and an open `SKILL.md`; also uses `rovo:agent` with reusable actions and a `rovo:skill`, and the Teamwork Graph API)
 
 ## Inspiration
 
@@ -43,9 +42,19 @@ Countersign is built entirely on **Atlassian Forge** and is eligible for **Runs 
 - **Rovo:** a `rovo:agent` with five reusable `action` modules and a `rovo:skill`, so the agent can list deliverables, draft a pack, check status, find accepted-but-not-invoiced lines and explain a line's proof. The agent drafts; only a person sends.
 - **Atlassian MCP:** the same five tools exposed through `rovo:mcp`, with an open `SKILL.md` for Claude, Cursor and other AI clients.
 
-## Bonus prize: Best Marketplace Published App
+## Bonus prize: Best app with Atlassian MCP
 
-Countersign has been submitted to the Atlassian Marketplace as a free Forge app (review ticket linked above). The listing copy, highlights, screenshots, privacy policy (https://usecountersign.vercel.app/privacy.html), terms (https://usecountersign.vercel.app/terms.html) and support channel are in `MARKETPLACE.md`. It targets a gap in the catalogue: client-facing acceptance and sign-off for agencies and service teams that deliver work in Jira.
+Countersign exposes its five tools through the Atlassian MCP server with the `rovo:mcp` module, so an agency's own AI client (Claude, Cursor or any MCP client) can work with acceptance packs without opening Jira:
+
+| Tool | What it does |
+|---|---|
+| `list-deliverables` | Finished work items for a project and month, each with its proof and proof score |
+| `draft-acceptance-pack` | Drafts a pack (never sends: only a person can send it to a client) |
+| `get-pack-status` | Who has accepted, disputed or countersigned, with totals |
+| `list-accepted-not-invoiced` | Accepted lines that haven't been invoiced yet, ready for billing |
+| `explain-line-evidence` | The proof behind one line, in plain words |
+
+An open skill file, [`app/skills/countersign-acceptance/SKILL.md`](https://github.com/blockchaincali/countersign/blob/main/app/skills/countersign-acceptance/SKILL.md), tells third-party agents when to call each tool and the rules to follow (drafts only, quote the client's words on disputes, check acceptance before invoicing). The same actions power the in-product Rovo agent, so Rovo and outside AI clients share one implementation. Admins turn the tools on under **Atlassian Administration → Apps → Connected apps → Countersign** (see TESTING.md, step 6).
 
 ## How we built it
 
