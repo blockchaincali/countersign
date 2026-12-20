@@ -7,6 +7,9 @@
 - Website and live demo: https://usecountersign.vercel.app
 - Source code (MIT): https://github.com/blockchaincali/countersign
 - Install and test guide: https://github.com/blockchaincali/countersign/blob/main/TESTING.md
+- Installation link: _(production link from Developer Console → Distribution)_
+- Forge App ID: `ari:cloud:ecosystem::app/73f9c625-d562-4184-b9e3-9b750bab7dec`
+- Marketplace review ticket: _(link after submitting the listing)_
 
 **Tagline:** Your client signs off on the work, not the hours.
 
@@ -29,6 +32,20 @@ Countersign turns a month of finished Jira work into an **acceptance pack**, one
 - **Close the loop.** Each disputed line becomes a Jira work item in the client's own words, linked to the original. A public summary is posted on the request. Accepted lines export to an invoice CSV with links to the proof, and are marked as invoiced.
 - **Ask Rovo.** "What did we deliver last month, with proof?" "Draft the December pack." "What has the client accepted that we haven't invoiced?" The agent drafts; only a person sends.
 - **Use it from any AI client.** The same five tools are exposed through `rovo:mcp`, with an open `SKILL.md`, so an agency's Claude or Cursor can check acceptance before raising an invoice.
+
+## How it meets the technology requirement
+
+Countersign is built entirely on **Atlassian Forge** and is eligible for **Runs on Atlassian**: no servers of its own, no egress, data kept in Forge storage (KVS).
+
+- **Jira:** `jira:projectPage` (agency workspace) and `jira:issueContext` (client decision on each work item), using the Jira REST API through `@forge/api` as the user.
+- **Jira Service Management:** `jiraServiceManagement:portalRequestDetail` with `unlicensedAccess` for customers, so clients review and countersign without a Jira licence. Requests are raised on the client's behalf with the JSM REST API.
+- **Teamwork Graph:** reads development artifacts (pull requests, repositories, deployments, commits, builds, designs) for each work item through `requestTeamworkGraph`, with the per-object `read:graph:*` scopes.
+- **Rovo:** a `rovo:agent` with five reusable `action` modules and a `rovo:skill`, so the agent can list deliverables, draft a pack, check status, find accepted-but-not-invoiced lines and explain a line's proof. The agent drafts; only a person sends.
+- **Atlassian MCP:** the same five tools exposed through `rovo:mcp`, with an open `SKILL.md` for Claude, Cursor and other AI clients.
+
+## Bonus prize: Best Marketplace Published App
+
+Countersign has been submitted to the Atlassian Marketplace as a free Forge app (review ticket linked above). The listing copy, highlights, screenshots, privacy policy (https://usecountersign.vercel.app/privacy.html), terms (https://usecountersign.vercel.app/terms.html) and support channel are in `MARKETPLACE.md`. It targets a gap in the catalogue: client-facing acceptance and sign-off for agencies and service teams that deliver work in Jira.
 
 ## How we built it
 

@@ -22,6 +22,7 @@ Open the installation link from the Devpost submission and install on your site.
 ## 4. Be the client
 
 1. Open the request in the customer portal as that customer (the request's portal link).
+   - **No email arriving?** Forge demo sites made with `forge site provision` have outgoing mail switched off (Jira admin → System → Outgoing mail). Either turn it on, or skip email: open the request in Jira, add yourself under **Request participants**, then click **View request in portal**.
 2. In **Acceptance pack**, open some proof, accept most lines, dispute one with a reason.
 3. Type your name, tick the box and **Countersign**.
 
