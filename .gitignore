@@ -3,3 +3,5 @@ app/static/ui/dev/preview/
 .env
 *.log
 .DS_Store
+Countersign_MCP_clip.mp4
+Countersign_MCP_insert_brief.md
