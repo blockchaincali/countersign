@@ -41,7 +41,7 @@ In Rovo Chat, choose the **Countersign** agent and try:
 - "What has the client accepted but we haven't invoiced yet?"
 - "Which lines did the client dispute, and why?"
 
-For outside AI clients, an admin turns on the app's tools under **Atlassian Administration → Apps → Connected apps → Countersign**. The tools are described in `app/skills/countersign-acceptance/SKILL.md`.
+For outside AI clients, an admin turns on the app's tools under **Atlassian Administration → Apps → Sites → your site → Connected apps → Countersign → View app details → Tools → Enable tools**. The tools are described in `app/skills/countersign-acceptance/SKILL.md`.
 
 ## Running the tests
 
