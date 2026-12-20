@@ -8,7 +8,15 @@ import { totals, deriveStatus, LINE } from './lib/pack.js';
 import { KIND_LABEL } from './lib/evidence.js';
 
 const ctxOf = (payload = {}) => (payload.context && (payload.context.jira || payload.context.confluence)) || {};
-const cloudOf = (payload = {}, context = {}) => (payload.context && payload.context.cloudId) || context.cloudId || null;
+// Jira passes cloudId in the payload context; outside MCP clients do not, so
+// fall back to the installation ARI (ari:cloud:jira::site/<cloudId>).
+const cloudOf = (payload = {}, context = {}) => {
+  const direct = (payload.context && payload.context.cloudId) || (context && context.cloudId);
+  if (direct) return direct;
+  const ari = (context && (context.installContext || context.installation)) || '';
+  const m = String(typeof ari === 'string' ? ari : ari.id || '').match(/site\/([0-9a-f-]{36})/i);
+  return m ? m[1] : null;
+};
 const projectOf = (payload) => (payload.projectKey || ctxOf(payload).projectKey || '').toString().trim().toUpperCase() || null;
 const fmt = (pack, n) => `${pack.currency || 'USD'} ${Number(n || 0).toFixed(2)}`;
 

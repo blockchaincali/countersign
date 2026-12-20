@@ -1,6 +1,6 @@
 // Backend for the Countersign screens: the agency's project page, the work
 // item panel, and the client's panel in the JSM customer portal.
-import Resolver from '@forge/resolver';
+import ResolverPkg from '@forge/resolver';
 import * as core from './core.js';
 import * as store from './services/store.js';
 import * as jira from './services/jira.js';
@@ -8,6 +8,8 @@ import * as jsm from './services/jsm.js';
 import { loadSample } from './sample.js';
 import { editLine, removeLine, invoiceCsv, markInvoiced, clientView, totals, deriveStatus } from './lib/pack.js';
 
+// Works with both the Forge bundler and native Node ESM (CommonJS interop).
+const Resolver = ResolverPkg.default || ResolverPkg;
 const resolver = new Resolver();
 
 const ext = (req) => (req.context && req.context.extension) || {};

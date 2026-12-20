@@ -31,8 +31,8 @@ export async function listRequestTypes(serviceDeskId) {
 
 /** Find a customer of the service space by email, creating them if needed. */
 export async function ensureCustomer(serviceDeskId, email, displayName) {
-  const q = encodeURIComponent(email);
-  const found = await api.asUser().requestJira(route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/customer?query=${q}&limit=5`, { headers: H });
+  // route`` encodes interpolated values itself, so pass the raw email.
+  const found = await api.asUser().requestJira(route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/customer?query=${email}&limit=5`, { headers: H });
   if (found.ok) {
     const body = await found.json();
     const hit = (body.values || []).find((c) => (c.emailAddress || '').toLowerCase() === email.toLowerCase());
@@ -49,7 +49,7 @@ export async function ensureCustomer(serviceDeskId, email, displayName) {
     customer = { accountId: c.accountId, displayName: c.displayName, created: true };
   } else {
     // Already exists as a customer elsewhere on the site: look them up.
-    const users = await api.asUser().requestJira(route`/rest/api/3/user/search?query=${q}`);
+    const users = await api.asUser().requestJira(route`/rest/api/3/user/search?query=${email}`);
     const list = users.ok ? await users.json() : [];
     const u = (list || []).find((x) => (x.emailAddress || '').toLowerCase() === email.toLowerCase()) || (list || [])[0];
     if (!u) await asJson(created, 'Adding the client as a portal customer');

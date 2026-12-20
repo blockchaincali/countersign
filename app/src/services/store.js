@@ -13,18 +13,20 @@ export async function getPack(id) {
   return (await kvs.get(k.pack(id))) || null;
 }
 
-export async function savePack(pack) {
+export async function savePack(pack, { indexLines = false } = {}) {
   pack.updatedAt = new Date().toISOString();
   await kvs.set(k.pack(pack.id), pack);
   const ids = (await kvs.get(k.project(pack.projectKey))) || [];
-  if (!ids.includes(pack.id)) {
+  const isNew = !ids.includes(pack.id);
+  if (isNew) {
     ids.unshift(pack.id);
     await kvs.set(k.project(pack.projectKey), ids.slice(0, 200));
   }
-  for (const l of pack.lines || []) {
-    await kvs.set(k.issue(l.issueKey), { packId: pack.id, lineId: l.id });
+  // Work item -> pack index: written when a pack is created or sent, not on every edit.
+  if (isNew || indexLines) {
+    await Promise.all((pack.lines || []).map((l) => kvs.set(k.issue(l.issueKey), { packId: pack.id, lineId: l.id })));
   }
-  if (pack.sent && pack.sent.requestKey) await kvs.set(k.request(pack.sent.requestKey), pack.id);
+  if (pack.sent && pack.sent.requestKey && indexLines) await kvs.set(k.request(pack.sent.requestKey), pack.id);
   return pack;
 }
 

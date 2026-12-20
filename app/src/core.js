@@ -43,11 +43,11 @@ export async function proofFor(issue, cloudId) {
 export async function collectDeliverables(projectKey, periodInput, cloudId) {
   if (!projectKey) throw new Error('Which project? Give a Jira project key, for example ACME.');
   const period = resolvePeriod(periodInput);
-  const raw = await jira.searchDone(projectKey, period.from, period.to);
+  const raw = await jira.searchDone(projectKey, period.from, period.to, 40);
   const issues = raw.map(jira.simplifyIssue);
   let graphOk = 0;
   let graphItems = 0;
-  const withProof = await mapLimit(issues, 6, async (i) => {
+  const withProof = await mapLimit(issues, 8, async (i) => {
     const p = await proofFor(i, cloudId);
     if (p.graphOk) graphOk += 1;
     graphItems += p.graphItems;
@@ -142,7 +142,7 @@ export async function sendPack(packId, { serviceDeskId, requestTypeId, clientEma
   };
   pack.status = deriveStatus(pack);
   await store.saveSettings(pack.projectKey, { serviceDeskId: String(serviceDeskId), requestTypeId: String(requestTypeId), clientEmail: email, clientName: clientName || '' });
-  await store.savePack(pack);
+  await store.savePack(pack, { indexLines: true });
   return pack;
 }
 
