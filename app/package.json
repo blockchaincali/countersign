@@ -1,0 +1,19 @@
+{
+  "name": "countersign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Countersign: your client signs off on the work, not the hours. A Forge app for Jira, Jira Service Management and Rovo.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:ui": "npm --prefix static/ui install && npm --prefix static/ui run build",
+    "ship": "npm run build:ui && forge deploy && forge install --upgrade",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/kvs": "^1.2.0",
+    "@forge/resolver": "^1.7.0"
+  }
+}

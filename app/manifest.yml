@@ -1,0 +1,210 @@
+# Countersign: your client signs off on the work, not the hours.
+# Run `forge register` once: it replaces app.id below with your own app id.
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+    memoryMB: 512
+    architecture: arm64
+  licensing:
+    enabled: false
+
+modules:
+  # ---------- Agency side (Jira) ----------
+  jira:projectPage:
+    - key: countersign-project
+      title: Countersign
+      icon: resource:ui;countersign-icon.svg
+      resource: ui
+      resolver:
+        function: resolver
+      layout: basic
+
+  jira:issueContext:
+    - key: countersign-line-status
+      title: Client sign-off
+      label: Countersign
+      icon: resource:ui;countersign-icon.svg
+      resource: ui
+      resolver:
+        function: resolver
+
+  # ---------- Client side (JSM customer portal) ----------
+  # Clients are portal customers, not licensed Jira users, hence unlicensedAccess.
+  jiraServiceManagement:portalRequestDetail:
+    - key: countersign-portal
+      title: Acceptance pack
+      resource: ui
+      resolver:
+        function: resolver
+      unlicensedAccess:
+        - customer
+        - unlicensed
+
+  # ---------- Rovo ----------
+  rovo:agent:
+    - key: countersign-agent
+      name: Countersign
+      description: >-
+        Builds client acceptance packs from finished Jira work, with the proof behind
+        every line (pull requests, docs, Loom walkthroughs, acceptance criteria), and
+        tells you what your client has accepted, disputed or still has to sign.
+      icon: resource:ui;countersign-icon.svg
+      prompt: resource:prompts;agent.md
+      conversationStarters:
+        - What did we deliver in this project last month, with proof?
+        - Draft an acceptance pack for this month
+        - What has the client accepted but we haven't invoiced yet?
+        - Which lines did the client dispute, and why?
+      actions:
+        - list-deliverables
+        - draft-acceptance-pack
+        - get-pack-status
+        - list-accepted-not-invoiced
+        - explain-line-evidence
+      skills:
+        - countersign-acceptance
+
+  rovo:skill:
+    - key: countersign-acceptance
+      source:
+        dir: skills/countersign-acceptance
+      dependencies:
+        tools:
+          - list-deliverables
+          - draft-acceptance-pack
+          - get-pack-status
+          - list-accepted-not-invoiced
+          - explain-line-evidence
+
+  rovo:mcp:
+    - key: countersign-mcp
+      name: Countersign
+      tools:
+        - list-deliverables
+        - draft-acceptance-pack
+        - get-pack-status
+        - list-accepted-not-invoiced
+        - explain-line-evidence
+
+  action:
+    - key: list-deliverables
+      name: List deliverables with proof
+      function: act-deliverables
+      actionVerb: GET
+      description: "Read-only. Finished Jira work in a project for a month, each item with its proof (pull requests and deployments from Teamwork Graph, docs, Loom, acceptance criteria) and logged hours. Respects the user's permissions."
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: The project, for example ACME. Leave empty to use the project the user is in.
+        period:
+          title: Period
+          type: string
+          required: false
+          description: A month as YYYY-MM (for example 2026-12), or "last-month". Default is the current month.
+    - key: draft-acceptance-pack
+      name: Draft an acceptance pack
+      function: act-draft-pack
+      actionVerb: CREATE
+      description: "Creates a DRAFT acceptance pack from a project's finished work for a month. Drafts are never sent to the client: a person sends them from the Countersign page. Confirm project and period first."
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: The project, for example ACME. Leave empty to use the current project.
+        period:
+          title: Period
+          type: string
+          required: false
+          description: A month as YYYY-MM, or "last-month". Default is the current month.
+        hourlyRate:
+          title: Hourly rate
+          type: number
+          required: false
+          description: Rate per logged hour used to price each line. Leave empty to use the project's saved rate.
+    - key: get-pack-status
+      name: Get acceptance pack status
+      function: act-pack-status
+      actionVerb: GET
+      description: "Read-only. Where a project's acceptance packs stand (draft, with client, reviewing, countersigned): accepted, disputed and pending lines, amounts, client notes and dispute work items."
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: The project. Leave empty to use the current project.
+        packId:
+          title: Pack id
+          type: string
+          required: false
+          description: One pack. Leave empty for the project's most recent packs.
+    - key: list-accepted-not-invoiced
+      name: List accepted work not yet invoiced
+      function: act-not-invoiced
+      actionVerb: GET
+      description: "Read-only. Lines the client accepted that have not been exported for invoicing yet, with amounts and their pack."
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: The project. Leave empty for every project the app has packs for.
+    - key: explain-line-evidence
+      name: Explain the proof for a work item
+      function: act-evidence
+      actionVerb: GET
+      description: "Read-only. The proof chain for one finished work item (pull requests, deployments, docs, Loom, criteria, hours) and, if it is in a pack, what the client decided and said."
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: For example ACME-12. Leave empty to use the work item the user is looking at.
+
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: act-deliverables
+      handler: index.listDeliverables
+    - key: act-draft-pack
+      handler: index.draftPack
+    - key: act-pack-status
+      handler: index.packStatus
+    - key: act-not-invoiced
+      handler: index.acceptedNotInvoiced
+    - key: act-evidence
+      handler: index.explainEvidence
+
+resources:
+  - key: ui
+    path: static/ui/build
+    tunnel:
+      port: 3000
+  - key: prompts
+    path: resources/prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - manage:servicedesk-customer
+    - storage:app
+    # Teamwork Graph (read-only, runs as the user)
+    - read:graph:issue:jira
+    - read:graph:user:atlassian
+    - read:graph:pull-request:external
+    - read:graph:repository:external
+    - read:graph:deployment:external
+    - read:graph:commit:external
+    - read:graph:branch:external
+    - read:graph:build:external
+    - read:graph:design:external
+  content:
+    styles:
+      - unsafe-inline

@@ -1,0 +1,5 @@
+node_modules/
+app/static/ui/dev/preview/
+.env
+*.log
+.DS_Store
