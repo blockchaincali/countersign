@@ -1,5 +1,4 @@
 # Countersign: your client signs off on the work, not the hours.
-# Run `forge register` once: it replaces app.id below with your own app id.
 app:
   id: ari:cloud:ecosystem::app/73f9c625-d562-4184-b9e3-9b750bab7dec
   runtime:
@@ -8,6 +7,14 @@ app:
     architecture: arm64
   licensing:
     enabled: false
+  rovo:
+    tag: csign
+    description: Client acceptance packs from finished Jira work, with proof and sign-off status.
+    keywords:
+      - acceptance
+      - sign-off
+      - invoicing
+      - proof
 
 modules:
   # ---------- Agency side (Jira) ----------
