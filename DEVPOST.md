@@ -1,0 +1,55 @@
+# Countersign: Devpost submission
+
+**Tagline:** Your client signs off on the work, not the hours.
+
+**Category:** Apps for Business Teams
+**Bonus prize:** Best Marketplace published app (also uses `rovo:agent` with reusable actions and a `rovo:skill`, `rovo:mcp`, and the Teamwork Graph API)
+
+## Inspiration
+
+I've freelanced as a technical writer since 2021 and now lead product at a small commerce startup. On both sides of the table, the same conversation comes up at month end: *"What exactly did we get for this invoice?"* The work is all in Jira. The proof is scattered across pull requests, Loom recordings and Confluence pages. The sign-off happens in a PDF, an email thread or a spreadsheet, and when the client disagrees with one line, the whole invoice waits.
+
+Agencies, studios, consultancies and Atlassian Solution Partners run client work in Jira every day. Their clients are the people who approve the spend, and they are almost never Jira users.
+
+## What it does
+
+Countersign turns a month of finished Jira work into an **acceptance pack**, one line per deliverable, each with its proof. The client reviews it in the **Jira Service Management customer portal**, accepts or disputes each line, and countersigns.
+
+- **Gather (agency, Jira project page).** Pick a month. Countersign collects every work item resolved in a Done status and merges its proof: pull requests, repositories and deployments from the **Teamwork Graph**, Loom walkthroughs, Confluence pages and designs linked on the item, and acceptance criteria read from checklists. Logged time is priced by rate or fixed fee. A proof score flags the lines clients dispute most: the ones with no proof.
+- **Review (client, customer portal).** The pack is raised on the client's behalf, so they need no Jira licence. They open the proof, accept or dispute each line (a dispute needs a reason), and see the total update live.
+- **Countersign.** The client types their name. The seal records signer, time, accepted total and a SHA-256 fingerprint of exactly what was sent. Lines lock when sent, and a pack changed after sending cannot be signed.
+- **Close the loop.** Each disputed line becomes a Jira work item in the client's own words, linked to the original. A public summary is posted on the request. Accepted lines export to an invoice CSV with links to the proof, and are marked as invoiced.
+- **Ask Rovo.** "What did we deliver last month, with proof?" "Draft the December pack." "What has the client accepted that we haven't invoiced?" The agent drafts; only a person sends.
+- **Use it from any AI client.** The same five tools are exposed through `rovo:mcp`, with an open `SKILL.md`, so an agency's Claude or Cursor can check acceptance before raising an invoice.
+
+## How we built it
+
+- **Forge, Runs on Atlassian:** no servers of our own, no outbound calls, no Forge LLM. Packs live in Forge storage.
+- **Modules:** `jira:projectPage`, `jira:issueContext`, `jiraServiceManagement:portalRequestDetail` (with `unlicensedAccess` for customers), `rovo:agent`, five `action`s, `rovo:skill`, `rovo:mcp`.
+- **Teamwork Graph:** `jiraWorkItemDevelopmentArtifacts`, called with `requestTeamworkGraph` as the user, with per-object read scopes. When the graph has no answer, proof still comes from Jira, and the app says so.
+- **Custom UI (React):** one bundle for all three screens, following Jira's light and dark themes.
+- **Tested:** pure logic in `src/lib` (proof extraction, pricing, decisions, the seal, CSV safety) plus an end-to-end flow test against in-memory Jira, JSM, Teamwork Graph and storage.
+
+## Challenges
+
+- **Trust in both directions.** The client must see exactly what the agency sent, and the agency must know the signature covers exactly that. We fingerprint the pack's content at send time, lock the lines, and refuse to seal a pack that no longer matches.
+- **The client isn't a Jira user.** The portal panel runs for customers. Decisions are checked against the request's reporter and participants, and the portal view never sees agency-internal ids.
+- **Proof is everywhere.** A pull request can arrive through the Teamwork Graph, a remote link, a smart link in the description, or a comment. We merge and de-duplicate them, rank by kind, and read acceptance criteria from checklists.
+
+## What we learned
+
+The most useful AI in this app is the one that knows when not to act. The agent can tell you everything about a pack and draft one, but sending a pack or signing one is always a person's decision.
+
+## What's next
+
+- A Confluence "statement of work" link, so lines can be checked against what was promised.
+- Milestone packs (an epic instead of a month), and partial invoicing per milestone.
+- A Teamwork Graph connector, so external time and billing systems join the same picture.
+
+## Try it
+
+[TESTING.md](https://github.com/blockchaincali/countersign/blob/main/TESTING.md): install, open Countersign in a project, click **Try it with sample deliverables**, draft, send to your portal, countersign as the client.
+
+## Built with
+
+Atlassian Forge · Jira · Jira Service Management · Rovo · Atlassian MCP · Teamwork Graph · React · Vite · Node.js
