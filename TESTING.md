@@ -41,7 +41,7 @@ In Rovo Chat, choose the **Countersign** agent and try:
 - "What has the client accepted but we haven't invoiced yet?"
 - "Which lines did the client dispute, and why?"
 
-For outside AI clients, an admin turns on the app's tools under **Atlassian Administration → Apps → Sites → your site → Connected apps → Countersign → View app details → Tools → Enable tools**. The tools are described in `app/skills/countersign-acceptance/SKILL.md`.
+For outside AI clients, an admin turns on the app's tools under **Atlassian Administration → Apps → Sites → your site → Connected apps → Countersign → View app details → Tools → Enable tools**. The tools are described in `app/skills/countersign-acceptance/SKILL.md`. Then add `https://mcp.atlassian.com/forge/73f9c625-d562-4184-b9e3-9b750bab7dec` as a remote MCP server in your AI client (for example Claude: Settings → Connectors → Add custom connector) and approve the Atlassian consent screen.
 
 ## Running the tests
 

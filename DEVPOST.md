@@ -54,7 +54,7 @@ Countersign exposes its five tools through the Atlassian MCP server with the `ro
 | `list-accepted-not-invoiced` | Accepted lines that haven't been invoiced yet, ready for billing |
 | `explain-line-evidence` | The proof behind one line, in plain words |
 
-An open skill file, [`app/skills/countersign-acceptance/SKILL.md`](https://github.com/blockchaincali/countersign/blob/main/app/skills/countersign-acceptance/SKILL.md), tells third-party agents when to call each tool and the rules to follow (drafts only, quote the client's words on disputes, check acceptance before invoicing). The same actions power the in-product Rovo agent, so Rovo and outside AI clients share one implementation. Admins turn the tools on under **Atlassian Administration → Apps → Sites → your site → Connected apps → Countersign → View app details → Tools → Enable tools** (see TESTING.md, step 6).
+An open skill file, [`app/skills/countersign-acceptance/SKILL.md`](https://github.com/blockchaincali/countersign/blob/main/app/skills/countersign-acceptance/SKILL.md), tells third-party agents when to call each tool and the rules to follow (drafts only, quote the client's words on disputes, check acceptance before invoicing). The same actions power the in-product Rovo agent, so Rovo and outside AI clients share one implementation. Admins turn the tools on under **Atlassian Administration → Apps → Sites → your site → Connected apps → Countersign → View app details → Tools → Enable tools** (see TESTING.md, step 6). Then add `https://mcp.atlassian.com/forge/73f9c625-d562-4184-b9e3-9b750bab7dec` as a remote MCP server in your AI client (for example Claude: Settings → Connectors → Add custom connector) and approve the Atlassian consent screen.
 
 ## How we built it
 
